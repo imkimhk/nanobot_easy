@@ -43,7 +43,7 @@ from nanobot.providers.xai_oauth import (
 
 DEFAULT_XAI_GROK_URL = "https://cli-chat-proxy.grok.com/v1/responses"
 DEFAULT_XAI_GROK_MODELS_URL = "https://cli-chat-proxy.grok.com/v1/models"
-DEFAULT_XAI_GROK_MODEL = "xai-grok/grok-4.5"
+DEFAULT_XAI_GROK_MODEL = "xai-grok/grok-4.7"
 _MODEL_CAPABILITIES_TTL_S = 5 * 60
 # docs.x.ai reasoning guide (checked 2026-10-11): these models accept effort
 # low/medium/high(/xhigh), reasoning cannot be disabled, and an omitted effort
