@@ -48,7 +48,7 @@ def test_login_with_config_stores_token_next_to_config(
     config_text = config_path.read_text(encoding="utf-8")
     defaults = json.loads(config_text)["agents"]["defaults"]
     assert defaults["provider"] == "xai_grok"
-    assert defaults["model"] == "xai-grok/grok-4.5"
+    assert defaults["model"] == "xai-grok/grok-4.7"
     assert defaults["contextWindowTokens"] == 500_000
     assert "access-secret" not in config_text
     assert "refresh-secret" not in config_text

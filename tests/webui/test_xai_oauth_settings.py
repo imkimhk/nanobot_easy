@@ -105,7 +105,7 @@ def test_provider_row_exposes_default_model(instance) -> None:
     assert row["configured"] is False
     assert row["oauth_login_supported"] is True
     assert row["oauth_login_mode"] == "authorization_url"
-    assert row["oauth_default_model"] == "xai-grok/grok-4.5"
+    assert row["oauth_default_model"] == "xai-grok/grok-4.7"
     assert row["oauth_default_context_window_tokens"] == 500_000
 
 

@@ -50,8 +50,15 @@ def _mock_model_capabilities(
     *,
     supports_backend_search: bool,
 ) -> None:
+    # The fake catalog can't know in advance which model id the test under it
+    # will configure (the default, or an explicit "xai-grok/grok-4.5" override),
+    # so it reports the same capability for whichever model is looked up.
+    class _AnyModelCapabilities(dict):
+        def get(self, _key: object, _default: bool = False) -> bool:
+            return supports_backend_search
+
     async def fake_fetch(*_args, **_kwargs):
-        return {"grok-4.5": supports_backend_search}
+        return _AnyModelCapabilities()
 
     monkeypatch.setattr(
         "nanobot.providers.xai_grok_provider._fetch_xai_model_capabilities",
@@ -168,7 +175,7 @@ async def test_provider_injects_hosted_x_search_and_required_proxy_headers(monke
     assert response.content == "answer [[1]](https://x.com/example/status/1)"
     url, headers, body = calls[0]
     assert url == "https://cli-chat-proxy.grok.com/v1/responses"
-    assert body["model"] == "grok-4.5"
+    assert body["model"] == "grok-4.7"
     assert body["tools"] == [
         {
             "type": "function",
@@ -189,7 +196,7 @@ async def test_provider_injects_hosted_x_search_and_required_proxy_headers(monke
     assert headers["x-authenticateresponse"] == "authenticate-response"
     assert headers["x-grok-client-identifier"] == "nanobot"
     assert headers["x-grok-client-mode"] == "headless"
-    assert headers["x-grok-model-override"] == "grok-4.5"
+    assert headers["x-grok-model-override"] == "grok-4.7"
 
 
 @pytest.mark.asyncio
